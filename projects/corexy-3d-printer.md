@@ -1,13 +1,13 @@
 ---
 title: CoreXY 3D printer design
-summary: Our team designed a complete desktop 3D printer in CAD, with a CoreXY motion system, a 200 by 200 by 155 millimeter build area and a $584.55 bill of purchased parts.
+summary: Our team designed a complete desktop 3D printer in Autodesk Fusion 360, with a CoreXY motion system, a 200 by 200 by 155 millimeter build area and a $584.55 bill of purchased parts.
 date: 2026-10-01
 timeframe: Fall 2026
 status: complete
 context: MAE 463/502 Additive Manufacturing, University at Buffalo
 team: Five people
 tools:
-  - CAD assembly design
+  - Autodesk Fusion 360
   - Fused deposition modeling (FDM)
   - Marlin firmware
   - Bill of materials
@@ -34,7 +34,7 @@ We set a practical goal: upgrade an older printer into a lighter, quieter and mo
 
 ### Process and architecture
 
-The printer uses material extrusion, also called fused deposition modeling (FDM): filament is melted in a heated nozzle and laid down one layer at a time. We started from the open-source HyperCube design and built our own full assembly around it.
+The printer uses material extrusion, also called fused deposition modeling (FDM): filament is melted in a heated nozzle and laid down one layer at a time. We started from the open-source HyperCube design and built our own full assembly around it in Autodesk Fusion 360.
 
 We chose a CoreXY motion system. Both XY motors are fixed to the frame and drive the toolhead through two belts in two levels. Turning both motors the same way moves the toolhead along X; turning them in opposite directions moves it along Y. Since the motors do not ride on the gantry, the moving mass stays low, which allows faster motion. The bed moves only in Z.
 
