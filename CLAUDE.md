@@ -32,6 +32,8 @@ projects/                         one Markdown file per project  <-- most edits 
   scissor-jack-fea.md             finished example; use it as the model for new write-ups
   adjustable-deadrise-keel.md     in progress, partial write-up
   corvette-c5-cfd.md              in progress, partial write-up
+  corexy-3d-printer.md            complete; team project, "we", no teammate names, based on the
+                                  open-source HyperCube design (credit it in text, never show its photo)
 public/
   images/projects/<slug>/         images for each project, folder name = Markdown filename
   images/site/                    hero, headshot, About and contact photos
