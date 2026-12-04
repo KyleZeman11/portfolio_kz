@@ -21,7 +21,7 @@ highlights:
   - value: $535 of $1,000
     label: Budget used
 cover: /images/projects/adjustable-deadrise-keel/cover.png
-coverAlt: Three hull cross sections at 10°, 22.5° and 35° deadrise, showing how the keel hinge lets one hull go from nearly flat to a deep V
+coverAlt: Isometric drawing of the 8 meter hull above three cross sections showing the keel hinge at 10°, 22.5° and 35° deadrise
 ---
 
 ## Problem
@@ -62,6 +62,13 @@ We ran nonlinear finite element analysis (FEA) in SolidWorks on that slice at 22
 
 ![Plywood hull panel laid out on the workbench, ready for the fiberglass layup](/images/projects/adjustable-deadrise-keel/build-panel.jpg)
 *Build underway: hull panel ready for the fiberglass and epoxy layup.*
+
+## Industry poster
+
+We presented the project to industry judges in December 2026. Sponsor, teammate and supplier names are removed from this copy.
+
+[![Project poster with sections on the problem, customer needs, concept selection, current design, FEA results, cost and build progress](/images/projects/adjustable-deadrise-keel/poster.jpg)](/Keel_Hinge_Poster.pdf)
+*Select the poster to open the full-size PDF.*
 
 ## Next steps (spring 2027)
 

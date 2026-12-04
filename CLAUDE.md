@@ -159,7 +159,9 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
   screenshots include a first name; crop it out). Write as "we" / "our team" with no individual
   credit. Everything else from the team's reports is cleared. The December 2026 industry poster is the latest
   source for the keel page (FEA numbers, requirements, concept funnel); it names the sponsor and
-  material brands, so never publish the poster file or images of it.
+  material brands, so never publish the original file. A cleaned copy (sponsor, teammate and brand names, the
+  sponsor logo and the branded epoxy photo removed) is published as `public/Keel_Hinge_Poster.pdf`
+  and `poster.jpg`; regenerate it from a new poster the same way, never from the original as is.
 - **Vishay (from Kyle, Nov 2026).** The plant does confidential defense work. Describe the
   audits only in general terms (how many processes, that he led them, that corrective actions
   followed). Never publish what any audit found, or details of rooms, products or processes.
