@@ -157,7 +157,9 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
   sponsor-supplied material data, vendor or product names, or internal memos; describe the hinge
   material generically. Do not name teammates or the sponsor's staff (some model names in
   screenshots include a first name; crop it out). Write as "we" / "our team" with no individual
-  credit. Everything else from the team's reports is cleared.
+  credit. Everything else from the team's reports is cleared. The December 2026 industry poster is the latest
+  source for the keel page (FEA numbers, requirements, concept funnel); it names the sponsor and
+  material brands, so never publish the poster file or images of it.
 - **Vishay (from Kyle, Nov 2026).** The plant does confidential defense work. Describe the
   audits only in general terms (how many processes, that he led them, that corrective actions
   followed). Never publish what any audit found, or details of rooms, products or processes.
