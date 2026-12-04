@@ -21,15 +21,12 @@ highlights:
   - value: $535 of $1,000
     label: Budget used
 cover: /images/projects/adjustable-deadrise-keel/cover.png
-coverAlt: SolidWorks drawing of the 8 meter hull in top, side, end and isometric views, with hull panels, living hinge, thwarts and supports numbered
+coverAlt: Three hull cross sections at 10°, 22.5° and 35° deadrise, showing how the keel hinge lets one hull go from nearly flat to a deep V
 ---
 
 ## Problem
 
 A hull's V-shaped bottom, its deadrise, is fixed. A deep V cuts waves; a flat bottom reaches the beach. Coast Guard and military crews need both in one trip, so we are designing a keel hinge that lets one 8 meter hull change shape.
-
-![Three hull cross sections at 10°, 22.5° and 35° deadrise, from flat for shallow water to a deep V for rough water](/images/projects/adjustable-deadrise-keel/deadrise-angles.png)
-*One hull, three keel angles.*
 
 | Requirement | Target |
 | --- | --- |
