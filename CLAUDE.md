@@ -195,6 +195,7 @@ Site photos are in `public/images/site/`: `summit.jpg` (full-width hero backgrou
 **Do not change the home page hero** (the top of the home page: summit photo, transparent tabs,
 round headshot, name, intro, buttons, title block). Kyle has said it is perfect and must never
 be changed. Only edit it if he explicitly asks, in that conversation, for a specific hero change.
+(Dec 2026: at Kyle's request the "Based in" title block cell was replaced with "Engineering internship".)
 
 The look is "engineering drawing meets Adirondack trail": calm, earth-toned, comforting,
 engineering first. Outdoor photos are background texture, never the main subject.

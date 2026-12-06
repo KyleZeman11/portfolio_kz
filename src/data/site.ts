@@ -22,7 +22,7 @@ export const titleBlock = [
   { label: 'Discipline', value: 'Mechanical engineering' },
   { label: 'School', value: 'University at Buffalo' },
   { label: 'Graduating', value: 'May 2027' },
-  { label: 'Based in', value: 'Buffalo, New York' },
+  { label: 'Engineering internship', value: 'Vishay Thin Film, summer 2026' },
   { label: 'Seeking', value: 'Full-time position or graduate internship' },
   { label: 'Citizenship', value: 'U.S. citizen, clearance eligible' },
 ];
