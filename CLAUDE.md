@@ -111,7 +111,7 @@ Set `draft: true` to hide it without deleting, or delete the Markdown file and i
 | `role` | no | What Kyle personally did. |
 | `team` | no | e.g. `Six people`. Omit for solo work. |
 | `tools` | no | List of 2 to 6 tools or methods. |
-| `highlights` | no | Up to 4 `{ value, label }` pairs: the headline numbers a reviewer should see in the first five seconds. Real numbers only. |
+| `highlights` | no | Up to 4 `{ value, label }` pairs: the headline numbers a reviewer should see in the first five seconds. Real numbers only. The first three also show on the home page card, so put the strongest first. |
 | `cover` | no | Path starting with `/images/projects/<slug>/`. Without it the card shows a hatch placeholder. |
 | `coverAlt` | with cover | Plain description of the cover image. |
 | `draft` | no | `true` hides the project. Default `false`. |
@@ -135,6 +135,9 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
   *Peak stress sits at the pin hole of the lower arm.*
   ```
 - Always write real alt text describing what the figure shows.
+- Every figure in a write-up is automatically lazy-loaded, given its width and height, and linked
+  to the full-size file so readers can zoom drawings (`src/lib/figures.ts`). An image that is
+  already a link, like the keel poster, keeps its own link. Nothing to do by hand.
 - Figures run wider than the text column so drawings stay legible. Crop SolidWorks screenshots
   to the model viewport (no toolbars, feature tree or pop-ups). Keep the SolidWorks educational
   watermark; do not crop or edit it out.
@@ -242,6 +245,16 @@ engineering first. Outdoor photos are background texture, never the main subject
 - **Hero fit:** hero sizes use `vh` as well as `vw` so the whole hero, title block included,
   fits a short laptop window (checked at 1366x650 and 1536x730). Keep that when editing.
 - Keep it responsive to 320 px, keep visible focus outlines, and respect `prefers-reduced-motion`.
+
+## Link previews and search
+
+- `Base.astro` writes the canonical URL, Open Graph and Twitter tags, and Person structured data.
+  The home page preview image is `public/og-image.jpg` (1200 by 630, made from the summit photo and
+  headshot). Each project page uses its `cover` as its preview image.
+- `src/pages/sitemap.xml.ts` and `src/pages/robots.txt.ts` are generated at build time from the
+  project files. Nothing to edit when a project is added.
+- Each project page ends with a contact panel (email, resume, LinkedIn) and the footer carries the
+  same links, so a reader never has to go back to the home page to reach Kyle.
 
 ## Deployment
 

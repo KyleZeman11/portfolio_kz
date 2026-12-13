@@ -635,6 +635,32 @@ p {
   background: rgba(59, 91, 104, 0.12);
   border-radius: 2px;
 }
+/* Headline numbers on the home page project cards (first three from the project's highlights) */
+.card-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.9rem 0 0;
+}
+.card-highlights div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-left: 0.65rem;
+  border-left: 3px solid var(--tamarack);
+}
+.card-highlights dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.05;
+}
+.card-highlights dt {
+  font-family: var(--label);
+  font-size: 0.85rem;
+  color: var(--bark);
+  margin-top: 0.15rem;
+}
 .read-link {
   display: inline-block;
   margin-top: 1.1rem;
@@ -836,6 +862,27 @@ p {
   padding-block: 1.25rem;
   border-top: 1px solid var(--line-light);
 }
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.footer-links a {
+  color: var(--lichen);
+  text-decoration-color: var(--tamarack-light);
+}
+.footer-links a:hover {
+  color: var(--tamarack-light);
+}
 
 /* ---------- Project page ---------- */
 .project-head {
@@ -872,6 +919,38 @@ p {
   width: 100%;
   height: auto;
 }
+/* Figures open full size in the same tab, so drawings can be zoomed */
+.figure-link {
+  display: block;
+  cursor: zoom-in;
+}
+.prose .figure-link {
+  width: fit-content;
+  max-width: 100%;
+}
+.prose .figure-link img {
+  display: block;
+}
+/* Contact panel at the end of each project page */
+.project-cta {
+  background: var(--spruce);
+  color: var(--paper);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  max-width: 50rem;
+}
+.project-cta p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  max-width: 40rem;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
 /* Headline numbers under the project summary */
 .highlights {
   display: flex;
@@ -903,10 +982,12 @@ p {
 .prose > * {
   max-width: 44rem;
 }
-.prose > p:has(> img) {
+.prose > p:has(> img),
+.prose > p:has(> a > img) {
   max-width: 50rem;
 }
-.prose > p:has(> img) > em {
+.prose > p:has(> img) > em,
+.prose > p:has(> a > img) > em {
   max-width: 42rem;
 }
 .prose img {
@@ -940,10 +1021,12 @@ p {
   margin-block: 1.1rem 0.4rem;
 }
 /* An italic line directly under an image (same paragraph) is its caption */
-.prose p:has(> img) {
+.prose p:has(> img),
+.prose p:has(> a > img) {
   margin-bottom: 1.25rem;
 }
-.prose p:has(> img) > em {
+.prose p:has(> img) > em,
+.prose p:has(> a > img) > em {
   display: block;
   font-family: var(--label);
   font-style: normal;

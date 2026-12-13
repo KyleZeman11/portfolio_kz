@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { enhanceFigures } from '../../lib/figures';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -19,6 +21,8 @@ const { project, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const hasBody = Boolean(project.body && project.body.trim());
+// Rendered write-up with lazy, sized, click-to-enlarge figures (see src/lib/figures.ts)
+const html = project.rendered?.html ? enhanceFigures(project.rendered.html) : null;
 
 const specs = [
   { label: 'Timeframe', value: data.timeframe },
@@ -30,7 +34,13 @@ const specs = [
 ].filter((s) => s.value);
 ---
 
-<Base title={data.title} description={data.summary}>
+<Base
+  title={data.title}
+  description={data.summary}
+  type="article"
+  image={data.cover}
+  imageAlt={data.coverAlt}
+>
   <article class="wrap">
     <header class="project-head">
       <a class="back" href="/#projects">Back to all projects</a>
@@ -52,9 +62,9 @@ const specs = [
 
     {
       data.cover && (
-        <div class="project-cover">
+        <a class="project-cover figure-link" href={data.cover}>
           <img src={data.cover} alt={data.coverAlt ?? ''} />
-        </div>
+        </a>
       )
     }
 
@@ -72,7 +82,7 @@ const specs = [
     <div class="prose">
       {
         hasBody ? (
-          <Content />
+          html ? <Fragment set:html={html} /> : <Content />
         ) : (
           <p class="pending">
             This project is still in progress. The full write-up, with figures and results, will be posted here when
@@ -81,6 +91,15 @@ const specs = [
         )
       }
     </div>
+
+    <aside class="project-cta" aria-label="Contact">
+      <p>Questions about this project, or about a position? I'm graduating in May 2027 and would be glad to talk.</p>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn-line" href={site.resume} download>Download resume (PDF)</a>
+        <a class="btn btn-line" href={site.linkedin} rel="noopener">LinkedIn profile</a>
+      </div>
+    </aside>
 
     {
       next && (
