@@ -925,7 +925,8 @@ p {
   cursor: zoom-in;
 }
 .prose .figure-link {
-  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
 }
 .prose .figure-link img {
   display: block;
