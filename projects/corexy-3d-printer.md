@@ -14,12 +14,12 @@ tools:
 highlights:
   - value: 200 × 200 × 155
     label: Build area in millimeters
-  - value: 2 fixed motors
-    label: CoreXY motion
   - value: 30 parts
     label: Purchased components
   - value: $584.55
     label: Purchased parts cost
+  - value: 2 fixed motors
+    label: CoreXY motion
 cover: /images/projects/corexy-3d-printer/cover.png
 coverAlt: CAD assembly of the 3D printer, a cube of aluminum extrusions with the gantry, heated bed and filament spool
 ---

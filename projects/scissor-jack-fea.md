@@ -41,7 +41,7 @@ A scissor jack lifts a car with a lead screw: turning the crank pulls the arms t
 
 I measured every component and modeled the jack as nine unique parts (15 pieces in total), all in AISI 1020 steel. I then built the assembly, an exploded view with a bill of materials, and a dimensioned drawing for each part. The drive key was missing from my jack, so I modeled it from the crank handle it fits into.
 
-![Photo of the real arm interface on the jack beside its SolidWorks model](/images/projects/scissor-jack-fea/real-vs-cad.png)
+![Photo of the real arm interface on the jack beside its SolidWorks model](/images/projects/scissor-jack-fea/real-vs-cad.jpg)
 *The arm interface on the jack (left) and my SolidWorks model of it (right).*
 
 ### Finite element analysis
@@ -56,7 +56,7 @@ The load was 3,500 N, a quarter of the weight of an average car. The arm interfa
 
 H-adaptive meshing would not run, so I refined each mesh by hand and repeated the study until stress and displacement changed by less than 1% between runs.
 
-![Meshed arm interface with the load on the saddle and fixtures at the four pin holes](/images/projects/scissor-jack-fea/arm-interface-mesh.png)
+![Meshed arm interface with the load on the saddle and fixtures at the four pin holes](/images/projects/scissor-jack-fea/arm-interface-mesh.jpg)
 *Arm interface mesh, with the load on the saddle and fixtures at the pin holes.*
 
 ![Line graph of pivot pin peak stress falling from 28.98 to 25.61 MPa over five mesh refinements](/images/projects/scissor-jack-fea/pivot-pin-convergence.png)

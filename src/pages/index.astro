@@ -11,7 +11,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 );
 ---
 
-<Base overlayHeader>
+<Base overlayHeader preload="/images/site/summit.jpg">
   <section class="hero">
     <div class="hero-photo" aria-hidden="true">
       <img src="/images/site/summit.jpg" alt="" width="2200" height="1673" />
@@ -68,6 +68,16 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
                   <a href={`/projects/${p.id}/`}>{p.data.title}</a>
                 </h3>
                 <p>{p.data.summary}</p>
+                {p.data.highlights.length > 0 && (
+                  <dl class="card-highlights">
+                    {p.data.highlights.slice(0, 3).map((h) => (
+                      <div>
+                        <dt>{h.label}</dt>
+                        <dd>{h.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
                 {p.data.tools.length > 0 && (
                   <ul class="tools" aria-label="Tools used">
                     {p.data.tools.map((t) => (
@@ -150,7 +160,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 
   <section class="section on-dark about-band" id="about" style="--from: #25404b">
     <div class="about-bg" aria-hidden="true">
-      <img data-parallax src="/images/site/shore.jpg" alt="" width="2000" height="1389" loading="lazy" />
+      <img data-parallax src="/images/site/shore.jpg" alt="" width="1800" height="1250" loading="lazy" />
     </div>
     <div class="wrap about">
       <div class="about-lead">

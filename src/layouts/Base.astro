@@ -11,9 +11,35 @@ interface Props {
   title?: string;
   description?: string;
   overlayHeader?: boolean; // transparent header laid over a hero photo (home page)
+  image?: string; // link preview image (LinkedIn, email, texts); defaults to /og-image.jpg
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  preload?: string; // an above-the-fold image to fetch first (the home hero photo)
 }
-const { title, description = site.description, overlayHeader = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  overlayHeader = false,
+  image = '/og-image.jpg',
+  imageAlt = 'Kyle Zeman, mechanical engineering student at the University at Buffalo',
+  type = 'website',
+  preload,
+} = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+// Structured data so search engines can show Kyle's name, school and links together.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  image: new URL('/images/site/kyle-zeman.jpg', site.url).href,
+  description: site.description,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University at Buffalo' },
+  knowsAbout: ['Mechanical engineering', 'SolidWorks', 'Finite element analysis', 'Computational fluid dynamics', 'Geometric dimensioning and tolerancing', 'Quality engineering'],
+  sameAs: [site.linkedin],
+};
 ---
 
 <!doctype html>
@@ -23,11 +49,21 @@ const pageTitle = title ? `${title} | ${site.name}` : site.title;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#16201b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +83,14 @@ const pageTitle = title ? `${title} | ${site.name}` : site.title;
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap">{site.name}, Buffalo, New York</div>
+      <div class="wrap">
+        <span>{site.name}, Buffalo, New York</span>
+        <ul class="footer-links">
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+          <li><a href={site.linkedin} rel="noopener">LinkedIn</a></li>
+          <li><a href={site.resume} download>Resume (PDF)</a></li>
+        </ul>
+      </div>
     </footer>
     <script is:inline>
       // Header turns solid after scrolling; nav marks the section in view.
