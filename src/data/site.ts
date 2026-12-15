@@ -34,8 +34,7 @@ export const experience = [
     place: 'Remote',
     dates: '2026 to present',
     points: [
-      'Evaluate AI-generated engineering and technical content for accuracy against structured criteria.',
-      'Design prompts and scoring rubrics for large language models and give annotated feedback.',
+      'Write prompts and rate AI model responses across 4 model training projects, following detailed evaluation guidelines.',
     ],
   },
   {
@@ -44,8 +43,9 @@ export const experience = [
     place: 'Niagara Falls, New York',
     dates: 'June 2026 to August 2026',
     points: [
-      'Independently led Layered Process Audits (LPA) across 8 manufacturing processes, the first step of a plant-wide effort to find noncompliances, driving corrective actions that improved efficiency and reduced defects.',
-      'Ran meetings with operators and engineers to plan how each improvement would be put in place and to eliminate recurring nonconformances.',
+      'Built and led Layered Process Audits (LPA) across 8 production stations, writing 16 operator and manager checklists from company documents and process data.',
+      'Trained more than 40 operators and 6 managers on audit procedures and required process checks.',
+      'Identified 3 key nonconformances and escalated them to management for corrective action.',
     ],
   },
   {
@@ -54,8 +54,8 @@ export const experience = [
     place: 'Remote',
     dates: 'July 2023 to May 2026',
     points: [
-      'Reviewed and approved high volumes of tax documentation for accuracy and regulatory compliance.',
-      'Built Microsoft Power BI reports to track documentation status and analyze processing trends.',
+      'Reviewed more than 20,000 tax documents for regulatory compliance while studying full time.',
+      'Resolved more than 2,000 customer support tickets, from account access to legal name corrections, tracked in Microsoft Power BI.',
     ],
   },
 ];
@@ -99,7 +99,11 @@ export const skills = [
   },
   {
     group: 'Fabrication and inspection',
-    items: ['3D printing', 'Machine shop tools', 'Measurement and inspection tools'],
+    items: [
+      'Manual mill, lathe, drill press and band saw',
+      'Fused deposition modeling (FDM) 3D printing',
+      'Calipers, micrometers and height gauges',
+    ],
   },
   {
     group: 'Programming and data',
