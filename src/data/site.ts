@@ -112,7 +112,7 @@ export const skills = [
   {
     group: 'Certifications',
     items: [
-      'Certified SolidWorks Associate (CSWA), Dassault Systèmes, 2026',
+      'SOLIDWORKS Design Associate (CSWA), Dassault Systèmes, December 2026, credential C-LUMCQPBJ3X',
       'Lean Six Sigma White Belt (Six Sigma Online, 2026)',
     ],
   },
