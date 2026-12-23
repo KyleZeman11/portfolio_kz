@@ -45,11 +45,10 @@ accessibility, frontend, data, documentation).
    read-only agents to separate areas in parallel. Nobody edits files in this phase.
 2. Independent analysis. Each specialist reports: its understanding, evidence, proposed
    approach, alternatives, risks, edge cases, tests needed, confidence, open questions.
-3. Debate (medium and larger tasks). Round 1: agents critique the other proposals.
-   Round 2: authors defend or revise with evidence. Round 3: Adversary and Architect
-   challenge the revised plan. Don't invent disagreement; don't force consensus. Record what
-   was resolved, what was rejected and why, and what remains uncertain. Small tasks get
-   one short critique pass.
+3. Debate (one round). Share the proposals with the relevant agents and have each critique
+   the others: wrong assumptions, missing requirements, edge cases, unnecessary complexity,
+   testing gaps. Don't invent disagreement or force consensus. Decide using the critiques,
+   and record what was resolved, what was rejected and why, and what remains uncertain.
 4. Plan. One unified plan: problem, target behavior, files to change, decisions, order of
    work, how it will be verified. Split it into work packages with separate file ownership.
 5. Implement. Proceed on normal, reversible changes. Stop and ask the user first before
@@ -66,7 +65,7 @@ accessibility, frontend, data, documentation).
 
 - Summary: what was done and whether the goal was met.
 - Team: which agents were used and why.
-- Key findings and debate outcomes: the main disagreements and the decisions made.
+- Key findings and debate outcome: the main disagreements and the decisions made.
 - Changes: each file changed and what changed.
 - Verification: the commands actually run and their real results.
 - Risks: anything unresolved or unverified.

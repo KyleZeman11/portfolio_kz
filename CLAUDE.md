@@ -259,7 +259,7 @@ engineering first. Outdoor photos are background texture, never the main subject
 ## Slash commands
 
 - `/swarm <task>` (`.claude/skills/swarm/SKILL.md`): Kyle's multi-agent command. It deploys
-  specialist subagents that investigate, debate, implement and verify a task. It is slow and
+  specialist subagents that investigate, debate (one round), implement and verify a task. It is slow and
   uses far more of Kyle's usage than a normal request, so only run it when he types it.
 
 ## Deployment
