@@ -13,7 +13,7 @@ tools:
   - Engineering drawings
 highlights:
   - value: 9 parts
-    label: Measured and modeled
+    label: Modeled and assembled
   - value: 3,500 N
     label: Design load
   - value: 1.12 to 12.1
@@ -39,7 +39,7 @@ A scissor jack lifts a car with a lead screw: turning the crank pulls the arms t
 
 ### Modeling and drawings
 
-I measured every component and modeled the jack as nine unique parts (15 pieces in total), all in AISI 1020 steel. I then built the assembly, an exploded view with a bill of materials, and a dimensioned drawing for each part. The drive key was missing from my jack, so I modeled it from the crank handle it fits into.
+I measured every component I had and modeled the jack as nine unique parts (15 pieces in total), all in AISI 1020 steel. I then built the assembly, an exploded view with a bill of materials, and a dimensioned drawing for each part. The drive key was missing from my jack, so I modeled it from the crank handle it fits into.
 
 ![Photo of the real arm interface on the jack beside its SolidWorks model](/images/projects/scissor-jack-fea/real-vs-cad.jpg)
 *The arm interface on the jack (left) and my SolidWorks model of it (right).*
@@ -64,7 +64,7 @@ H-adaptive meshing would not run, so I refined each mesh by hand and repeated th
 
 ### Geometric dimensioning and tolerancing (GD&T)
 
-I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part locates in the assembly. On the arm interface, flatness and parallelism keep the two side walls square, and a position tolerance at maximum material condition on the pin holes makes sure the pins always fit. On the base plate, flatness on the bottom face keeps the jack from rocking.
+I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part locates in the assembly. On the arm interface, flatness and parallelism keep the two side walls flat and parallel, and a position tolerance at maximum material condition on the pin holes makes sure the pins always fit. On the base plate, flatness on the bottom face keeps the jack from rocking.
 
 ![GD&T drawing of the arm interface showing datums A, B and C, flatness, parallelism and position tolerances](/images/projects/scissor-jack-fea/arm-interface-gdt.png)
 *Arm interface drawing with datums A, B and C.*
@@ -97,4 +97,4 @@ For the redesign I changed the arm interface material to AISI 4340 normalized st
 
 ## What I learned
 
-A factor of safety of 1.12 on a part that works every day told me to question my setup before the part. The stress peaks at the fixed pin holes, which points to a stress singularity or boundary conditions that are too stiff, and my model ignored how the load passes into the arms. The redesign study confirms it: only the material changed, yet the reported peak stress rose, and in a linear study stress should not depend on the material's strength. That peak is a numerical artifact at the pin holes, not a real load. Next time I would run the arm interface inside the assembly with pin connections, and check the result against a hand calculation.
+A factor of safety of 1.12 on a part that works every day told me to question my setup before the part. The stress peaks at the fixed pin holes, which points to a stress singularity or boundary conditions that are too stiff, and my model ignored how the load passes into the arms. The redesign study points the same way: only the material changed, yet the reported peak stress rose, and in a linear study stress should not depend on the material's strength. That peak is most likely a numerical artifact at the pin holes, not a real stress. Next time I would run the arm interface inside the assembly with pin connections, and check the result against a hand calculation.

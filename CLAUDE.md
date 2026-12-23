@@ -10,7 +10,7 @@ University at Buffalo (graduating May 2027) applying to aerospace and defense
 employers such as Moog. Readers are recruiters and engineers who spend 30 to 60
 seconds per project, so every page must be scannable and technically specific.
 
-- Framework: Astro 7 (static output, no client-side JavaScript, no adapter)
+- Framework: Astro 7 (static output, no adapter; the only client-side JavaScript is a small inline script in `Base.astro`)
 - Hosting: Vercel, auto-detected Astro preset, deploys on push to the main branch
 - Live site: https://kylezeman.vercel.app (repo: KyleZeman11/portfolio_kz)
 - Node 22+
@@ -113,7 +113,7 @@ Set `draft: true` to hide it without deleting, or delete the Markdown file and i
 | `tools` | no | List of 2 to 6 tools or methods. |
 | `highlights` | no | Up to 4 `{ value, label }` pairs: the headline numbers a reviewer should see in the first five seconds. Real numbers only. The first three also show on the home page card, so put the strongest first. |
 | `cover` | no | Path starting with `/images/projects/<slug>/`. Without it the card shows a hatch placeholder. |
-| `coverAlt` | with cover | Plain description of the cover image. |
+| `coverAlt` | with cover | Plain description of the cover image. The build fails if it is missing. |
 | `draft` | no | `true` hides the project. Default `false`. |
 
 The schema lives in `src/content.config.ts`. If you add a field, add it there, render it in
@@ -137,7 +137,8 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
 - Always write real alt text describing what the figure shows.
 - Every figure in a write-up is automatically lazy-loaded, given its width and height, and linked
   to the full-size file so readers can zoom drawings (`src/lib/figures.ts`). An image that is
-  already a link, like the keel poster, keeps its own link. Nothing to do by hand.
+  already a link, like the keel poster, keeps its own link. Nothing to do by hand. A mistyped image
+  path stops the build with the missing file's name.
 - Figures run wider than the text column so drawings stay legible. Crop SolidWorks screenshots
   to the model viewport (no toolbars, feature tree or pop-ups). Keep the SolidWorks educational
   watermark; do not crop or edit it out.
@@ -164,7 +165,8 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
   source for the keel page (FEA numbers, requirements, concept funnel); it names the sponsor and
   material brands, so never publish the original file. A cleaned copy (sponsor, teammate and brand names, the
   sponsor logo and the branded epoxy photo removed) is published as `public/Keel_Hinge_Poster.pdf`
-  and `poster.jpg`; regenerate it from a new poster the same way, never from the original as is.
+  and `poster.jpg`; regenerate it from a new poster the same way, never from the original as is, and check the PDF's
+  title and author fields, which carried the poster template author's name.
 - **Vishay (from Kyle, Nov 2026).** The plant does confidential defense work. Describe the
   audits only in general terms (how many processes, that he led them, that corrective actions
   followed). Never publish what any audit found, or details of rooms, products or processes.
@@ -180,6 +182,9 @@ All non-project content is in `src/data/site.ts`:
 - `site`: name, intro sentence, email, phone, LinkedIn, résumé path
 - `titleBlock`: the six cells under the hero
 - `experience`, `education`, `skills`: the matching home page sections
+- `certification`: the Certifications row under Education. The CSWA links to Dassault Systèmes' public
+  validation page instead of a copy of the certificate, because the PDF's hidden metadata holds
+  internal account numbers. Do not publish the PDF itself.
 - Location preference (from Kyle): Buffalo area first, Rochester second. It is stated in the
   Contact section.
 - `about`: three panels, each `{ heading, text }`. Keep it engineering-first; the hiking and

@@ -3,7 +3,8 @@
 // - Lazy-loads every figure.
 // - Wraps each figure in a link to the full-size file, so drawings can be opened and zoomed.
 //   An image that is already a link (e.g. the keel poster) keeps its own link.
-import { readFileSync } from 'node:fs';
+// - Stops the build if a figure or cover file is missing, so a mistyped path never goes live.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 type Size = { width: number; height: number } | null;
@@ -40,12 +41,24 @@ function imageSize(file: string): Size {
   return size;
 }
 
+// Pixel size of an image in public/, given its site path (e.g. "/images/projects/x/cover.png").
+export function publicImageSize(src: string): Size {
+  if (!src.startsWith('/')) throw new Error(`Image path must start with "/": ${src}`);
+  // Every folder and file name must match exactly: Windows ignores upper and lower case, Vercel does not.
+  let file = join(process.cwd(), 'public');
+  for (const part of decodeURIComponent(src).split('/').filter(Boolean)) {
+    if (!existsSync(file) || !readdirSync(file).includes(part)) throw new Error(`Image not found: public${src}`);
+    file = join(file, part);
+  }
+  return imageSize(file);
+}
+
 export function enhanceFigures(html: string): string {
-  return html.replace(/(<a\b[^>]*>\s*)?<img\b([^>]*?)\s*\/?>/g, (_match, linkOpen: string | undefined, attrs: string) => {
+  return html.replace(/(<a\b[^>]*>\s*)?<img\b((?:"[^"]*"|[^">])*?)\s*\/?>/g, (_match, linkOpen: string | undefined, attrs: string) => {
     const src = /\ssrc="([^"]+)"/.exec(attrs)?.[1] ?? '';
     let extra = ' loading="lazy" decoding="async"';
-    if (src.startsWith('/') && !/\swidth=/.test(attrs)) {
-      const size = imageSize(join(process.cwd(), 'public', decodeURIComponent(src)));
+    if (src && !/^(https?:|data:)/.test(src) && !/\swidth=/.test(attrs)) {
+      const size = publicImageSize(src);
       if (size) extra += ` width="${size.width}" height="${size.height}"`;
     }
     const img = `<img${attrs}${extra}>`;

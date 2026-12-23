@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
-import { enhanceFigures } from '../../lib/figures';
+import { enhanceFigures, publicImageSize } from '../../lib/figures';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -23,6 +23,9 @@ const { Content } = await render(project);
 const hasBody = Boolean(project.body && project.body.trim());
 // Rendered write-up with lazy, sized, click-to-enlarge figures (see src/lib/figures.ts)
 const html = project.rendered?.html ? enhanceFigures(project.rendered.html) : null;
+
+// The cover's own width and height, so the page does not jump while it loads
+const coverSize = data.cover ? publicImageSize(data.cover) : null;
 
 const specs = [
   { label: 'Timeframe', value: data.timeframe },
@@ -63,7 +66,7 @@ const specs = [
     {
       data.cover && (
         <a class="project-cover figure-link" href={data.cover}>
-          <img src={data.cover} alt={data.coverAlt ?? ''} />
+          <img src={data.cover} alt={data.coverAlt ?? ''} width={coverSize?.width} height={coverSize?.height} />
         </a>
       )
     }

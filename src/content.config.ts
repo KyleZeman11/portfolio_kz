@@ -21,7 +21,7 @@ const projects = defineCollection({
     cover: z.string().optional(), // e.g. "/images/projects/<slug>/cover.jpg"
     coverAlt: z.string().optional(),
     draft: z.boolean().default(false), // true hides the project from the site
-  }),
+  }).refine((p) => !p.cover || p.coverAlt, { message: 'coverAlt is required when cover is set', path: ['coverAlt'] }),
 });
 
 export const collections = { projects };

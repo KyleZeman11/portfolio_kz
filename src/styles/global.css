@@ -66,6 +66,15 @@ a:hover {
   outline: 3px solid var(--tamarack-light);
   outline-offset: 3px;
 }
+/* The light gold is too faint on the light backgrounds, so those use the darker one. */
+#projects :focus-visible,
+article :focus-visible,
+.not-found :focus-visible {
+  outline-color: var(--tamarack);
+}
+.project-cta :focus-visible {
+  outline-color: var(--tamarack-light);
+}
 
 h1,
 h2,
@@ -155,6 +164,12 @@ p {
   gap: clamp(1rem, 3.2vw, 2.75rem);
   align-items: center;
   overflow-x: auto;
+}
+/* Room for the keyboard focus outline, which the scrolling nav would clip. Only applies while a
+   link has keyboard focus, and the margin cancels the padding, so nothing moves. */
+.site-nav:has(a:focus-visible) {
+  padding: 6px;
+  margin: -6px;
 }
 .site-nav a {
   white-space: nowrap;
@@ -509,7 +524,7 @@ p {
 .section-head {
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
 }
-.section-head h2 {
+.section-head :is(h1, h2) {
   font-size: clamp(2.5rem, 6vw, 4rem);
 }
 .section-head p {
@@ -517,7 +532,7 @@ p {
   margin: 0.75rem 0 0;
   color: var(--muted);
 }
-.section-head h2::after {
+.section-head :is(h1, h2)::after {
   content: '';
   display: block;
   width: 3.5rem;
@@ -864,6 +879,7 @@ p {
 }
 .site-footer .wrap {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
@@ -877,11 +893,18 @@ p {
   gap: 0.25rem 1.25rem;
 }
 .footer-links a {
+  display: inline-block;
+  padding-block: 0.35rem;
   color: var(--lichen);
   text-decoration-color: var(--tamarack-light);
 }
 .footer-links a:hover {
   color: var(--tamarack-light);
+}
+
+/* ---------- Page not found ---------- */
+.not-found {
+  min-height: 80vh;
 }
 
 /* ---------- Project page ---------- */
@@ -1049,6 +1072,15 @@ p {
 }
 .prose th {
   background: var(--paper);
+}
+@media (max-width: 40rem) {
+  .prose table {
+    font-size: 0.88rem;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.4rem;
+  }
 }
 .prose blockquote {
   margin: 1.5rem 0;

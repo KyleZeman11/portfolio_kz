@@ -5,7 +5,7 @@ import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/600.css';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, certification } from '../data/site';
 
 interface Props {
   title?: string;
@@ -15,6 +15,7 @@ interface Props {
   imageAlt?: string;
   type?: 'website' | 'article';
   preload?: string; // an above-the-fold image to fetch first (the home hero photo)
+  noindex?: boolean; // keep the page out of search engines (the 404 page)
 }
 const {
   title,
@@ -24,6 +25,7 @@ const {
   imageAlt = 'Kyle Zeman, mechanical engineering student at the University at Buffalo',
   type = 'website',
   preload,
+  noindex = false,
 } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -38,6 +40,14 @@ const person = {
   description: site.description,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University at Buffalo' },
   knowsAbout: ['Mechanical engineering', 'SolidWorks', 'Finite element analysis', 'Computational fluid dynamics', 'Geometric dimensioning and tolerancing', 'Quality engineering'],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: certification.name,
+    credentialCategory: 'certification',
+    identifier: certification.credentialId,
+    url: certification.verifyUrl,
+    recognizedBy: { '@type': 'Organization', name: certification.issuer },
+  },
   sameAs: [site.linkedin],
 };
 ---
@@ -50,7 +60,7 @@ const person = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

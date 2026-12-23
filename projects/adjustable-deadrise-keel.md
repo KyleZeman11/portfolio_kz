@@ -1,6 +1,6 @@
 ---
 title: Adjustable-deadrise keel hinge
-summary: A watertight, slam-resistant keel hinge that lets one 8 meter hull fold from a 35° deep V for rough water to a 10° nearly flat bottom for the beach.
+summary: Our team is designing a watertight, slam-resistant keel hinge that lets one 8 meter hull fold from a 35° deep V for rough water to a 10° nearly flat bottom for the beach.
 date: 2026-09-01
 timeframe: Fall 2026 to Spring 2027
 status: in-progress
@@ -41,7 +41,7 @@ A hull's V-shaped bottom, its deadrise, is fixed. A deep V cuts waves; a flat bo
 - **Concept selection:** 35 options, narrowed to 25 concepts, 8 feasible, 3 after Pugh analysis and 1 winner in a weighted decision matrix.
 - **Design:** at our sponsor's direction we moved to a continuous rubber "living hinge": fabric-reinforced rubber bonded between fiberglass-covered plywood panels. Fewer parts, easier to seal, within budget.
 
-![Drawing of the test section with a V-shaped profile, 100 inches wide and 12 inches deep](/images/projects/adjustable-deadrise-keel/test-section-drawing.png)
+![Drawing of the test section with a V-shaped profile, 100 inches across, 28.2 inches tall and 12 inches wide](/images/projects/adjustable-deadrise-keel/test-section-drawing.png)
 *Our 12 inch wide test section of the hull, dimensions in inches.*
 
 We ran nonlinear finite element analysis (FEA) in SolidWorks on that slice at 22.5° under 6 psi of water pressure, comparing two hinge widths.

@@ -39,7 +39,7 @@ export const experience = [
   },
   {
     org: 'Vishay Thin Film',
-    role: 'Quality / process engineering intern',
+    role: 'Quality and process engineering intern',
     place: 'Niagara Falls, New York',
     dates: 'June 2026 to August 2026',
     points: [
@@ -64,15 +64,27 @@ export const education = {
   school: 'University at Buffalo, The State University of New York',
   degree: 'Bachelor of Science in Mechanical Engineering, expected May 2027',
   coursework: [
+    'Mechanics of Materials',
+    'Machines and Mechanisms',
+    'Design Process and Methods',
     'Manufacturing Processes',
-    'Design Process & Methods',
-    'Machines & Mechanisms',
-    'Additive Manufacturing',
     'Dynamic Systems',
-    'Fluid Mechanics & Lab',
+    'Fluid Mechanics and Lab',
+    'Additive Manufacturing',
     'Numerical Methods',
   ],
   tutoring: 'Peer tutor for Mechanics of Materials and SolidWorks design courses.',
+};
+
+// Shown under Education on the home page. The CSWA also goes into the page's structured data.
+// verifyUrl is the address in the QR code on the certificate: Dassault Systèmes' public validation page.
+export const certification = {
+  name: 'SOLIDWORKS Design Associate (CSWA)',
+  issuer: 'Dassault Systèmes',
+  date: 'December 2026',
+  credentialId: 'C-LUMCQPBJ3X',
+  verifyUrl: 'https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-LUMCQPBJ3X',
+  other: 'Lean Six Sigma White Belt (Six Sigma Online, 2026)',
 };
 
 export const skills = [
@@ -95,7 +107,7 @@ export const skills = [
   },
   {
     group: 'Quality and manufacturing',
-    items: ['Layered Process Audits (LPA)', 'Corrective action', 'Nonconformance reduction'],
+    items: ['Layered Process Audits (LPA)', 'Corrective action', 'Nonconformance identification'],
   },
   {
     group: 'Fabrication and inspection',
@@ -108,13 +120,6 @@ export const skills = [
   {
     group: 'Programming and data',
     items: ['MATLAB', 'Python', 'Arduino IDE', 'Excel', 'Microsoft Power BI'],
-  },
-  {
-    group: 'Certifications',
-    items: [
-      'SOLIDWORKS Design Associate (CSWA), Dassault Systèmes, December 2026, credential C-LUMCQPBJ3X',
-      'Lean Six Sigma White Belt (Six Sigma Online, 2026)',
-    ],
   },
 ];
 
