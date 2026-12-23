@@ -140,7 +140,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
             <h3>{certification.name}</h3>
             <p class="role">{certification.issuer}, {certification.date}</p>
             <p>
-              Credential {certification.credentialId}. <a href={certification.verifyUrl} rel="noopener">Verify this certificate with {certification.issuer}</a>
+              Credential {certification.credentialId}. <a href={certification.verifyUrl} rel="noopener">Verify this certificate</a>
             </p>
             <p>{certification.other}</p>
           </div>
