@@ -67,8 +67,12 @@ We ran nonlinear finite element analysis (FEA) in SolidWorks on that slice at 22
 
 We presented the project to industry judges in December 2026. Sponsor, teammate and supplier names are removed from this copy.
 
+<div class="figure-small">
+
 [![Project poster with sections on the problem, customer needs, concept selection, current design, FEA results, cost and build progress](/images/projects/adjustable-deadrise-keel/poster.jpg)](/Keel_Hinge_Poster.pdf)
 *Select the poster to open the full-size PDF.*
+
+</div>
 
 ## Next steps (spring 2027)
 

@@ -1,0 +1,9 @@
+---
+// Prints a project title without letting a hyphenated word break across lines ("Adjustable-" / "deadrise").
+interface Props {
+  text: string;
+}
+const words = Astro.props.text.split(' ');
+---
+
+{words.map((w, i) => <Fragment>{i > 0 && ' '}{w.includes('-') ? <span class="nowrap">{w}</span> : w}</Fragment>)}

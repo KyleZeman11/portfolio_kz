@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Title from '../../components/Title.astro';
 import { site } from '../../data/site';
 import { enhanceFigures, publicImageSize } from '../../lib/figures';
 
@@ -47,29 +48,32 @@ const specs = [
   <article class="wrap">
     <header class="project-head">
       <a class="back" href="/#projects">Back to all projects</a>
-      <h1>{data.title}</h1>
-      <p class="lede">{data.summary}</p>
-      {
-        data.highlights.length > 0 && (
-          <dl class="highlights">
-            {data.highlights.map((h) => (
-              <div>
-                <dt>{h.label}</dt>
-                <dd>{h.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )
-      }
+      <div class="project-intro">
+        <div>
+          <h1><Title text={data.title} /></h1>
+          <p class="lede">{data.summary}</p>
+          {
+            data.highlights.length > 0 && (
+              <dl class="highlights">
+                {data.highlights.map((h) => (
+                  <div>
+                    <dt>{h.label}</dt>
+                    <dd>{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+        </div>
+        {
+          data.cover && (
+            <a class="project-cover figure-link" href={data.cover}>
+              <img src={data.cover} alt={data.coverAlt ?? ''} width={coverSize?.width} height={coverSize?.height} />
+            </a>
+          )
+        }
+      </div>
     </header>
-
-    {
-      data.cover && (
-        <a class="project-cover figure-link" href={data.cover}>
-          <img src={data.cover} alt={data.coverAlt ?? ''} width={coverSize?.width} height={coverSize?.height} />
-        </a>
-      )
-    }
 
     <dl class="title-block on-paper">
       {
@@ -108,7 +112,7 @@ const specs = [
       next && (
         <nav class="next-project" aria-label="Next project">
           Next project
-          <a href={`/projects/${next.id}/`}>{next.data.title}</a>
+          <a href={`/projects/${next.id}/`}><Title text={next.data.title} /></a>
         </nav>
       )
     }

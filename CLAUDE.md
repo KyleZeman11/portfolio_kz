@@ -45,6 +45,7 @@ src/
   content.config.ts               frontmatter schema for projects
   data/site.ts                    contact info, title block, experience, skills, About text
   layouts/Base.astro              <head>, header nav, footer
+  components/Title.astro          project title that never breaks at a hyphen
   pages/index.astro               home page (hero, projects, experience, skills, about, contact)
   pages/projects/[slug].astro     project page template
   styles/global.css               all styling and design tokens
@@ -139,6 +140,10 @@ The schema lives in `src/content.config.ts`. If you add a field, add it there, r
   to the full-size file so readers can zoom drawings (`src/lib/figures.ts`). An image that is
   already a link, like the keel poster, keeps its own link. Nothing to do by hand. A mistyped image
   path stops the build with the missing file's name.
+- **Two related figures side by side:** wrap them in `<div class="figure-pair">` and `</div>`, with a
+  blank line after the opening tag and before the closing one. They stack on phones. Use
+  `<div class="figure-small">` the same way for a small preview, like the keel poster.
+- Do not repeat the cover image in the write-up; it already sits beside the title.
 - Figures run wider than the text column so drawings stay legible. Crop SolidWorks screenshots
   to the model viewport (no toolbars, feature tree or pop-ups). Keep the SolidWorks educational
   watermark; do not crop or edit it out.
@@ -230,6 +235,9 @@ engineering first. Outdoor photos are background texture, never the main subject
   element analysis (FEA)", "computational fluid dynamics (CFD)", "geometric dimensioning and
   tolerancing (GD&T)". Keep abbreviations out of project titles. Engineering unit symbols with
   numbers (N, MPa, psi, kPa) and standard names (ASME, ASTM, AISI) stay as they are.
+- **Project page header:** title, summary and highlights sit beside the cover on wide screens.
+- **Skills grid:** laid out for five groups (three, then two wider). If a group is added or removed,
+  check the `.skills` rules in `global.css`.
 - **Project page text size:** project pages use smaller type and tighter spacing than the home
   page (`.project-head`, `.prose`) so more is readable without scrolling. Keep it that way.
 - **Copy style:** sentence case everywhere, no all-caps labels, no arrows or emoji in links,

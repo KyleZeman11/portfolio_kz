@@ -49,11 +49,15 @@ We chose a CoreXY motion system. Both XY motors are fixed to the frame and drive
 - **Z axis:** a lead screw and two 12 millimeter rods lift the heated bed
 - **Extruder:** a Bowden extruder mounted on the frame feeds the hot end through a tube, which keeps weight off the toolhead
 
+<div class="figure-pair">
+
 ![Top view of the CAD assembly with the two belt paths shown in red](/images/projects/corexy-3d-printer/cad-top-belts.png)
 *Top view with the CoreXY belt paths in red.*
 
 ![Close view of the gantry, toolhead, motors and printed brackets in the CAD assembly](/images/projects/corexy-3d-printer/cad-gantry-detail.jpg)
 *Gantry and toolhead. The black parts are 3D printed.*
+
+</div>
 
 ### Electronics and software
 

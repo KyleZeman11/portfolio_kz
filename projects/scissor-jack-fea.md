@@ -21,7 +21,7 @@ highlights:
   - value: Under 1%
     label: Mesh convergence error
 cover: /images/projects/scissor-jack-fea/cover.png
-coverAlt: Exploded assembly drawing of the scissor jack with a nine-item bill of materials
+coverAlt: Stress plot of the jack's base plate in SolidWorks, mostly blue with green bands where the load concentrates
 ---
 
 ## Problem
@@ -41,8 +41,15 @@ A scissor jack lifts a car with a lead screw: turning the crank pulls the arms t
 
 I measured every component I had and modeled the jack as nine unique parts (15 pieces in total), all in AISI 1020 steel. I then built the assembly, an exploded view with a bill of materials, and a dimensioned drawing for each part. The drive key was missing from my jack, so I modeled it from the crank handle it fits into.
 
+<div class="figure-pair">
+
+![Exploded assembly drawing of the scissor jack with a nine-item bill of materials](/images/projects/scissor-jack-fea/exploded-view.png)
+*Exploded view with the bill of materials.*
+
 ![Photo of the real arm interface on the jack beside its SolidWorks model](/images/projects/scissor-jack-fea/real-vs-cad.jpg)
 *The arm interface on the jack (left) and my SolidWorks model of it (right).*
+
+</div>
 
 ### Finite element analysis
 
@@ -56,21 +63,29 @@ The load was 3,500 N, a quarter of the weight of an average car. The arm interfa
 
 H-adaptive meshing would not run, so I refined each mesh by hand and repeated the study until stress and displacement changed by less than 1% between runs.
 
+<div class="figure-pair">
+
 ![Meshed arm interface with the load on the saddle and fixtures at the four pin holes](/images/projects/scissor-jack-fea/arm-interface-mesh.jpg)
 *Arm interface mesh, with the load on the saddle and fixtures at the pin holes.*
 
 ![Line graph of pivot pin peak stress falling from 28.98 to 25.61 MPa over five mesh refinements](/images/projects/scissor-jack-fea/pivot-pin-convergence.png)
 *Pivot pin peak stress over five mesh refinements.*
 
+</div>
+
 ### Geometric dimensioning and tolerancing (GD&T)
 
 I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part locates in the assembly. On the arm interface, flatness and parallelism keep the two side walls flat and parallel, and a position tolerance at maximum material condition on the pin holes makes sure the pins always fit. On the base plate, flatness on the bottom face keeps the jack from rocking.
+
+<div class="figure-pair">
 
 ![GD&T drawing of the arm interface showing datums A, B and C, flatness, parallelism and position tolerances](/images/projects/scissor-jack-fea/arm-interface-gdt.png)
 *Arm interface drawing with datums A, B and C.*
 
 ![GD&T drawing of the base plate with flatness, perpendicularity and position tolerances](/images/projects/scissor-jack-fea/base-plate-gdt.png)
 *Base plate drawing.*
+
+</div>
 
 ## Results
 
@@ -87,11 +102,15 @@ Each factor of safety is yield strength divided by the highest peak stress from 
 - **The base plate has comfortable margin** at 4.71.
 - **The pivot pin is over-built** for this load at 12.1 and could lose material.
 
+<div class="figure-pair">
+
 ![Von Mises stress plot of the arm interface with the peak at a pin hole](/images/projects/scissor-jack-fea/arm-interface-stress.png)
 *Arm interface: peak stress of 313.7 MPa at a pin hole, against a 351.6 MPa yield strength.*
 
 ![Von Mises stress plot of the base plate under four bearing loads](/images/projects/scissor-jack-fea/base-plate-stress.png)
 *Base plate: peak stress of 74.7 MPa, well below yield.*
+
+</div>
 
 For the redesign I changed the arm interface material to AISI 4340 normalized steel (710 MPa yield). The geometry and the fit in the assembly stay the same, and the factor of safety rose to 1.38.
 

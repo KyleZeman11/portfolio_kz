@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
 import { site, titleBlock, experience, education, certification, skills, about } from '../data/site';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -65,7 +66,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
                   </span>
                 </p>
                 <h3>
-                  <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+                  <a href={`/projects/${p.id}/`}><Title text={p.data.title} /></a>
                 </h3>
                 <p>{p.data.summary}</p>
                 {p.data.highlights.length > 0 && (
