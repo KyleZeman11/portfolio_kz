@@ -5,7 +5,7 @@ export const site = {
   name: 'Kyle Zeman',
   title: 'Kyle Zeman, mechanical engineering',
   description:
-    'Mechanical engineering student at the University at Buffalo. SolidWorks modeling, finite element analysis and computational fluid dynamics, with quality and process experience in precision manufacturing.',
+    'Mechanical engineering student at the University at Buffalo. SolidWorks modeling, finite element analysis and geometric tolerancing, with quality and process experience in precision manufacturing.',
   intro:
     "I'm a senior mechanical engineering student passionate about design, manufacturing, and process optimization, with a particular interest in aerospace and defense.",
   email: 'kylezeman05@gmail.com',
@@ -100,14 +100,13 @@ export const skills = [
     group: 'Analysis',
     items: [
       'Finite element analysis (SolidWorks Simulation)',
-      'Computational fluid dynamics (SolidWorks Flow Simulation)',
       'Hydraulic calculations',
       'Reverse engineering',
     ],
   },
   {
     group: 'Quality and manufacturing',
-    items: ['Layered Process Audits (LPA)', 'Corrective action', 'Nonconformance identification'],
+    items: ['Layered Process Audits (LPA)', 'Nonconformance identification and escalation', 'Operator training'],
   },
   {
     group: 'Fabrication and inspection',
@@ -131,7 +130,7 @@ export const about = [
   },
   {
     heading: 'At the University at Buffalo',
-    text: 'I spend most of my time in SolidWorks, building assemblies and checking them with finite element analysis and computational fluid dynamics. My senior capstone is an adjustable-deadrise keel for a military and Coast Guard shore-approach craft.',
+    text: 'I spend most of my time in SolidWorks, building assemblies and checking them with finite element analysis. My senior capstone is an adjustable-deadrise keel for a military and Coast Guard shore-approach craft.',
   },
   {
     heading: 'Outside of work',

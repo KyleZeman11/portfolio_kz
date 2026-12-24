@@ -31,7 +31,8 @@ projects/                         one Markdown file per project  <-- most edits 
   _template.md                    copy this to start a new project (ignored by the site)
   scissor-jack-fea.md             finished example; use it as the model for new write-ups
   adjustable-deadrise-keel.md     in progress, partial write-up
-  corvette-c5-cfd.md              in progress, partial write-up
+  corvette-c5-cfd.md              in progress, surface model only; no CFD has been run yet, so do not list
+                                  CFD as a skill or result anywhere until there is one to show
   corexy-3d-printer.md            complete; team project, "we", no teammate names, based on the
                                   open-source HyperCube design (credit it in text, never show its photo)
 public/

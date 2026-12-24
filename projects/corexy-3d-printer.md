@@ -1,6 +1,6 @@
 ---
 title: CoreXY 3D printer design
-summary: Our team designed a complete desktop 3D printer in Autodesk Fusion 360, with a CoreXY motion system, a 200 by 200 by 155 millimeter build area and a $584.55 bill of purchased parts.
+summary: Our team designed a complete desktop 3D printer in Autodesk Fusion 360, with a CoreXY motion system, a 200 by 200 by 155 millimeter build volume and a $584.55 bill of purchased parts.
 date: 2026-10-01
 timeframe: Fall 2026
 status: complete
@@ -13,7 +13,7 @@ tools:
   - Bill of materials
 highlights:
   - value: 200 × 200 × 155
-    label: Build area in millimeters
+    label: Build volume in millimeters
   - value: 30 parts
     label: Purchased components
   - value: $584.55
@@ -39,12 +39,12 @@ The printer uses material extrusion, also called fused deposition modeling (FDM)
 We chose a CoreXY motion system. Both XY motors are fixed to the frame and drive the toolhead through two belts in two levels. Turning both motors the same way moves the toolhead along X; turning them in opposite directions moves it along Y. Since the motors do not ride on the gantry, the moving mass stays low, which allows faster motion. The bed moves only in Z.
 
 ![CoreXY schematic with two fixed motors, two belt planes and a table of motor directions and toolhead motion](/images/projects/corexy-3d-printer/corexy-schematic.png)
-*How CoreXY turns two fixed motors into X and Y motion.*
+*How CoreXY turns two fixed motors into X and Y motion. Belt routing is simplified: the real machine uses two separate belts.*
 
 ### Mechanical design
 
 - **Frame:** 15 aluminum extrusions (20 by 20 millimeter, cut to length), joined with corner brackets and 3D-printed joints
-- **X axis:** two 10 millimeter aluminum tubes on self-lubricating bushings, kept light so the gantry does not sag
+- **X axis:** two 10 millimeter aluminum tubes on self-lubricating bushings, chosen to cut moving mass. Aluminum bends more than steel, so sag still needs a check
 - **Y axis:** two 8 millimeter hardened steel rods with linear bearings
 - **Z axis:** a lead screw and two 12 millimeter rods lift the heated bed
 - **Extruder:** a Bowden extruder mounted on the frame feeds the hot end through a tube, which keeps weight off the toolhead
@@ -68,10 +68,12 @@ A 32-bit control board runs Marlin firmware and drives four stepper motors (the 
 
 ## Results
 
-- **A buildable design:** a full CAD assembly with a bill of materials of 30 purchased items and 34 fabricated items
-- **Purchased parts cost:** $584.55, with the print head and some electronics reused from an older printer
+- **A complete design on paper:** a full CAD assembly with a bill of materials of 30 purchased items and 34 fabricated items
+- **Estimated purchased parts cost:** $584.55, with the print head and some electronics reused from an older printer
 - **Printed parts:** 27 part types in PETG, at 0.25 millimeter layers and 50% infill, with no supports needed
 - **Documentation:** a user manual, a software and electronics description, and the bill of materials
+
+We set out to make the printer lighter, quieter and more portable, but this phase did not measure weight, noise or size against the older printer.
 
 ## What I learned
 

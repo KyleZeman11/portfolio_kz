@@ -15,11 +15,11 @@ highlights:
   - value: 10° to 35°
     label: Deadrise range
   - value: 20 g
-    label: Wave slam design load
-  - value: 54.8 MPa
-    label: Peak hinge stress, 3 inch hinge
+    label: Wave slam requirement
+  - value: 25 to 1
+    label: Concepts narrowed
   - value: $535 of $1,000
-    label: Budget used
+    label: Budget spent so far
 cover: /images/projects/adjustable-deadrise-keel/cover.png
 coverAlt: Isometric drawing of the 8 meter hull above three cross sections showing the keel hinge at 10°, 22.5° and 35° deadrise
 ---
@@ -28,39 +28,40 @@ coverAlt: Isometric drawing of the 8 meter hull above three cross sections showi
 
 A hull's V-shaped bottom, its deadrise, is fixed. A deep V cuts waves; a flat bottom reaches the beach. Coast Guard and military crews need both in one trip, so we are designing a keel hinge that lets one 8 meter hull change shape.
 
-| Requirement | Target |
-| --- | --- |
-| Wave slamming | 20 g impact over 0.1 seconds |
-| Leakage | Under 100 liters per hour |
-| Fatigue life | More than 4,000 peak-load cycles |
-| Hinge weight | No more than 5% of the boat |
+| Requirement | Target | Status |
+| --- | --- | --- |
+| Wave slamming | 20 g impact over 0.1 seconds | Static pressure study only |
+| Leakage | Under 100 liters per hour | Not yet tested |
+| Fatigue life | More than 4,000 peak-load cycles | Not yet tested |
+| Hinge weight | No more than 5% of the boat | No result yet |
 
 ## Approach
 
 - **Customer needs:** 10 stakeholder interviews. Top worries were leaks and a hinge stuck in an unsafe position.
-- **Concept selection:** 35 options, narrowed to 25 concepts, 8 feasible, 3 after Pugh analysis and 1 winner in a weighted decision matrix.
-- **Design:** at our sponsor's direction we moved to a continuous rubber "living hinge": fabric-reinforced rubber bonded between fiberglass-covered plywood panels. Fewer parts, easier to seal, within budget.
+- **Concept selection:** 35 options, narrowed to 25 concepts, 8 feasible, 3 after Pugh analysis and 1 winner in a weighted decision matrix: a pinned hinge with a rubber seal.
+- **Design:** our sponsor then narrowed the scope to a flexible keel, so we dropped the pins, kept the seal idea and moved to a continuous rubber "living hinge": fabric-reinforced rubber bonded between fiberglass-covered plywood panels. Fewer parts, easier to seal, within budget.
 
 ![Drawing of the test section with a V-shaped profile, 100 inches across, 28.2 inches tall and 12 inches wide](/images/projects/adjustable-deadrise-keel/test-section-drawing.png)
-*Our 12 inch wide test section of the hull, dimensions in inches.*
+*Our 12 inch wide test section of the hull, dimensions in inches. The angle as drawn is 20°.*
 
-We ran nonlinear finite element analysis (FEA) in SolidWorks on that slice at 22.5° under 6 psi of water pressure, comparing two hinge widths.
+We ran nonlinear finite element analysis (FEA) in SolidWorks on a 12 inch slice of the hull at 22.5° under 6 psi of static water pressure, comparing two hinge widths.
 
-![Stress plot of the hull slice with the highest stress where the rubber hinge meets the rigid panel](/images/projects/adjustable-deadrise-keel/fea-hinge-stress.png)
-*Stress in the 3 inch hinge. It peaks where the rubber meets the panel.*
+![Stress plot of half the hull slice, with the highest stress at the outer corner beside the upright flange and low stress at the keel hinge](/images/projects/adjustable-deadrise-keel/fea-hinge-stress.png)
+*Half of the slice with the 3 inch hinge, which is the short strip at the lower left. The peak is at the outer corner of the hull, not at the hinge.*
 
 ## Results so far
 
-| Hinge width | Peak stress | Sag | Strain |
+| Hinge width | Peak stress in the model | Sag | Strain |
 | --- | --- | --- | --- |
 | 3 inch | 54.8 MPa | 29.4 millimeters | 2.9% |
 | 12 inch | 61.0 MPa | 44.6 millimeters | 4.0% |
 
-- **Narrower is stronger:** the 3 inch hinge cut peak stress 10% and sag 34%, but it must still fold through 10° to 35°.
-- **The bond line is the weak spot,** so it is the focus of our testing.
-- **On budget:** $535 of $1,000 spent.
+- **3 inch did better of the two widths:** 10% lower peak stress and 34% less sag, but it must still fold through 10° to 35°.
+- **The outer corner needs attention:** the model's peak is there, so it needs its own check.
+- **We expect the bond line to be critical,** so it is the focus of our testing. We have not measured its strength yet.
+- **Budget:** $535 of $1,000 spent, not counting donated rubber, cement and fabric.
 
-![Plywood hull panel laid out on the workbench, ready for the fiberglass layup](/images/projects/adjustable-deadrise-keel/build-panel.jpg)
+![Bare plywood hull panel in the shop, ready for the fiberglass layup](/images/projects/adjustable-deadrise-keel/build-panel.jpg)
 *Build underway: hull panel ready for the fiberglass and epoxy layup.*
 
 ## Industry poster
@@ -76,6 +77,8 @@ We presented the project to industry judges in December 2026. Sponsor, teammate 
 
 ## Next steps (spring 2027)
 
-- Bend and peel tests on hinge samples (ASTM D412)
+- Read hinge, bond line and panel stresses separately, and compare each with what its material allows
+- Repeat the analysis at 10° and 35°
+- Tension tests on the hinge rubber (ASTM D412), plus bend and peel tests on bonded samples
 - Pressure tests at 10°, 22.5° and 35°, compared against the FEA
 - Repeated fold cycles with leak checks

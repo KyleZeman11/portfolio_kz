@@ -1,6 +1,6 @@
 ---
 title: Scissor jack reverse engineering and stress analysis
-summary: I measured a scissor car jack, rebuilt it as a nine-part SolidWorks assembly with toleranced drawings, and used finite element analysis to find which load-bearing part has the least margin.
+summary: I measured a scissor car jack, rebuilt it as a nine-part SolidWorks assembly with toleranced drawings, and used finite element analysis to compare three of the load-bearing parts.
 date: 2025-09-01
 timeframe: Fall 2025
 status: complete
@@ -16,10 +16,10 @@ highlights:
     label: Modeled and assembled
   - value: 3,500 N
     label: Design load
-  - value: 1.12 to 12.1
-    label: Factor of safety range
-  - value: Under 1%
-    label: Mesh convergence error
+  - value: 3 parts
+    label: Analyzed in the load path
+  - value: 8 drawings
+    label: With geometric tolerances
 cover: /images/projects/scissor-jack-fea/cover.png
 coverAlt: Stress plot of the jack's base plate in SolidWorks, mostly blue with green bands where the load concentrates
 ---
@@ -29,7 +29,7 @@ coverAlt: Stress plot of the jack's base plate in SolidWorks, mostly blue with g
 A scissor jack lifts a car with a lead screw: turning the crank pulls the arms together and raises the top platform. I took one apart to answer three questions.
 
 1. Could I rebuild it as a fully constrained SolidWorks assembly from my own measurements?
-2. Which parts carry the load, and how much margin does each have?
+2. How do the main load-carrying parts compare under the same load?
 3. How should the parts be toleranced so they always assemble?
 
 ![The scissor jack used for the project, folded, on a dark countertop](/images/projects/scissor-jack-fea/jack-photo.jpg)
@@ -53,15 +53,15 @@ I measured every component I had and modeled the jack as nine unique parts (15 p
 
 ### Finite element analysis
 
-I analyzed the three parts in the main load path:
+I analyzed three of the parts in the main load path. The arms, lead screw and threaded connectors also carry load and are not covered here.
 
 - **Arm interface**, the saddle the car rests on
 - **Base plate**, which takes the full load into the ground
 - **Pivot pin**, which joins the arms to both of the above
 
-The load was 3,500 N, a quarter of the weight of an average car. The arm interface was fixed at its pin holes with the load on the lowered saddle surface. The pin and base plate took the same load split into 875 N bearing loads.
+The load was 3,500 N, a quarter of the weight of a car of about 1,430 kilograms. The arm interface was fixed at its pin holes with the load on the lowered saddle surface. The pin and base plate took the same load split into 875 N bearing loads, which covers only the vertical force.
 
-H-adaptive meshing would not run, so I refined each mesh by hand and repeated the study until stress and displacement changed by less than 1% between runs.
+H-adaptive meshing would not run, so I refined each mesh by hand and repeated the study until stress and displacement changed by less than 1% between the last two runs.
 
 <div class="figure-pair">
 
@@ -75,7 +75,7 @@ H-adaptive meshing would not run, so I refined each mesh by hand and repeated th
 
 ### Geometric dimensioning and tolerancing (GD&T)
 
-I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part locates in the assembly. On the arm interface, flatness and parallelism keep the two side walls flat and parallel, and a position tolerance at maximum material condition on the pin holes makes sure the pins always fit. On the base plate, flatness on the bottom face keeps the jack from rocking.
+I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part locates in the assembly. On the arm interface, flatness and parallelism keep the two side walls flat and parallel, and a position tolerance at maximum material condition on the pin holes is there to keep the pins fitting. On the base plate, flatness on the bottom face keeps the jack from rocking.
 
 <div class="figure-pair">
 
@@ -89,18 +89,16 @@ I redrew eight parts to ASME Y14.5-2018, choosing datums from how each part loca
 
 ## Results
 
-| Part | Peak von Mises stress | Factor of safety | Convergence error |
+| Part | Peak von Mises stress | Factor of safety | Change in last mesh step |
 | --- | --- | --- | --- |
 | Arm interface (AISI 1020) | 313.7 MPa | 1.12 | 0.97% |
 | Base plate | 74.7 MPa | 4.71 | 0.84% |
 | Pivot pin | 29.0 MPa | 12.1 | 0.97% |
-| Arm interface (AISI 4340, normalized) | 512.9 MPa | 1.38 | 0.98% |
 
-Each factor of safety is yield strength divided by the highest peak stress from any mesh run.
+These are first-pass numbers. Each factor of safety is yield strength (351.6 MPa) divided by the highest peak stress from any mesh run.
 
-- **The arm interface is the weak point** at a factor of safety of 1.12.
-- **The base plate has comfortable margin** at 4.71.
-- **The pivot pin is over-built** for this load at 12.1 and could lose material.
+- **The arm interface has the lowest margin of the three,** but its peak sits at a fixed pin hole, so 1.12 is not a value I would design to.
+- **The base plate and pivot pin margins are overstated,** because the arms also push sideways on the pins and my loads left that out.
 
 <div class="figure-pair">
 
@@ -112,8 +110,27 @@ Each factor of safety is yield strength divided by the highest peak stress from 
 
 </div>
 
-For the redesign I changed the arm interface material to AISI 4340 normalized steel (710 MPa yield). The geometry and the fit in the assembly stay the same, and the factor of safety rose to 1.38.
+### Load check by hand
+
+For a symmetric jack with its arms at an angle to the ground, statics gives the forces my first study missed. The lower the jack sits, the larger they get.
+
+| Arm angle | Force in each arm pair | Tension in the lead screw | Force at each pin hole |
+| --- | --- | --- | --- |
+| 45° | 2,475 N | 3,500 N | 1,237 N |
+| 30° | 3,500 N | 6,062 N | 1,750 N |
+| 15° | 6,761 N | 13,062 N | 3,381 N |
+
+The study used 875 N at each hole, so the worst case is the jack near its lowest loaded height.
 
 ## What I learned
 
-A factor of safety of 1.12 on a part that works every day told me to question my setup before the part. The stress peaks at the fixed pin holes, which points to a stress singularity or boundary conditions that are too stiff, and my model ignored how the load passes into the arms. The redesign study points the same way: only the material changed, yet the reported peak stress rose, and in a linear study stress should not depend on the material's strength. That peak is most likely a numerical artifact at the pin holes, not a real stress. Next time I would run the arm interface inside the assembly with pin connections, and check the result against a hand calculation.
+A factor of safety of 1.12 on a part that works every day told me to question my setup before the part. The peak sits at the fixed pin holes, which points to boundary conditions that are too stiff, and possibly a stress singularity.
+
+A second study added to the doubt. I changed the arm interface to AISI 4340 steel and the reported peak rose from 313.7 to 512.9 MPa. In a linear study with the same shape and load, a stronger steel should not change the stress, so I do not count that run as a result.
+
+## Next steps
+
+- Rerun both materials on an identical mesh, load and set of fixtures
+- Model the arm interface in the assembly with pin connections, and read the saddle stress separately from the hole edges
+- Apply the full pin forces at the lowest loaded height
+- Check the arms and lead screw by hand
